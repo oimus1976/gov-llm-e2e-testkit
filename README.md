@@ -41,37 +41,17 @@ Python + Playwright を用いて、
 
 ---
 
-## 想定読者と読むべき文書
+## 目的別の参照先
 
-本リポジトリは、利用目的に応じて参照すべき文書が異なります。  
-**README は入口（ナビゲーション）であり、実行手順の正本ではありません。**
+| 確認したいこと | 参照先 |
+| --- | --- |
+| 現在の進捗と残作業 | [PROJECT_STATUS](PROJECT_STATUS.md) ・ [変更履歴](CHANGELOG.md) |
+| 作業規約と開始手順 | [基本規約](docs/PROJECT_GRAND_RULES.md) ・ [デバッグ原則](docs/Debugging_Principles.md) ・ [起動テンプレート](docs/templates/startup_template_v3.2.md) |
+| フェーズの定義と完了条件 | [Roadmap](docs/Roadmap.md) ・ [F9完結記録](docs/spec/Done_F9.md) |
+| 質問の具体化 | [操作手引き](docs/README_Question_Resolution.md) |
+| プライベートナレッジの合成ファイル1件 | [設計](docs/design/Design_KnowledgeUploadProbe_v0.5.md) ・ [試験計画](docs/test_plan/Test_KnowledgeUploadProbe_v0.5.md) |
 
-### 一般利用者（職員・評価者）
-
-- 条例 HTML と質問セットを用意し、
-  ツールを実行して結果を確認したい方
-
-→ **実行手引書はこちらを参照してください**
-
-- `docs/README_Question_Resolution.md`
-
-※ ルート README には、具体的な実行手順や操作方法は記載していません。
-
----
-
-### 管理者・開発者・設計レビュワー
-
-- プロジェクト全体の目的・責務範囲を把握したい方
-- フェーズ構成、設計判断、進行状態を確認したい方
-
-→ 以下の文書を正本として参照してください。
-
-- `PROJECT_STATUS.md`（現在地・フェーズ状態）
-- `CHANGELOG.md`（設計・仕様変更の履歴）
-- `docs/PROJECT_GRAND_RULES.md`（不変ルール・設計原則）
-- `docs/Roadmap.md`（フェーズ定義と全体構成）
-
----
+設計書で処理の責務、仕様書で成果物の条件、操作手引きで実行手順を確認します。試験計画と実行結果は区別してください。
 
 ## 動作環境・制限事項
 
@@ -205,9 +185,9 @@ Web アプリケーション化やサーバー常駐型の提供は、
 ### 設計（責務・境界を理解したい人）
 
 - F8 runner / orchestrator（最新・正式）
-  - `docs/design/Design_F8_v0.3.1_runner.md`
+  - `docs/design/f8/Design_F8_runner_v0.3.1.md`
 - 単一質問実行 I/F（実行エンジンの最小単位）
-  - `docs/design/Design_F8_AutoQuestion_Execution_v0.1.md`
+  - `docs/design/f8/Design_F8_AutoQuestion_Execution_v0.1.md`
 
 ---
 
@@ -268,27 +248,16 @@ python scripts/bootstrap_env.py
 - F4：RAG 入力差分影響の観測データ生成
 - F5：CI（Smoke Test）整備
 - F7：制御付き実運用試行
-- **F8：Markdown 価値判断フェーズ（回答素材収集）**
-- F9：価値評価・比較指標定義（未着手）
+- F8：Markdown変換検証
+- F9：評価可能データ安定提供（完了）
 
-現在の到達点は **PROJECT_STATUS.md** を参照してください。
+## 回答素材の読み方
 
----
+F10-Aでは、ゴールデン質問とゴールデン条例による `answer.md` 一式を引き渡します。生成状況は [PROJECT_STATUS](PROJECT_STATUS.md) の第10節で確認できます。
 
-## F8：回答素材収集フェーズ
-
-F8 フェーズでは、各質問に対して **必ず `answer.md` を生成**します。
-
-```text
-## Question
-## Answer (Extracted)   # 評価対象（DOM 抽出結果）
-## Answer (Raw)         # 観測用（UI DOM 全体）
-## Metadata (Observed)
-```
-
-- 抽出は UI DOM に対する **best-effort**
-- 成否ではなく **状態（status）として記録**
-- 書式保持・意味理解・評価は行いません
+- [Extracted](docs/spec/Spec_F9-C_Extracted_Canonical.md) は後続の評価に渡す回答素材の正本です。
+- [Raw](docs/spec/Spec_F9-D_Raw_and_Answer_Interface_v0.1r.md) は同じ回答部分のDOMから取得し、構造・タグ・順序を保持します。画面全体のHTMLとは区別します。
+- 実行とデータ取得の状態を記録します。回答の正誤や有用性は判定しません。
 
 ---
 
