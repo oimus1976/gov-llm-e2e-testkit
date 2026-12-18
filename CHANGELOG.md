@@ -12,6 +12,12 @@
 
 ---
 
+## v0.7.40 (2026-12-18) — 文書の同期
+
+- PROJECT_STATUS で F9、F10-A、合成ファイル1件の受入範囲を区別し、PR #1 統合前の記録を付録へ移動。
+- README の F8・F9 表記、Raw の範囲、設計書のパスを修正。起動テンプレート v3.2 で規約とテスト計画の参照を更新。v3.1 は保全。
+- テスト、設定、CI、設計仕様の変更なし。
+
 ## v0.7.39 (2026-10-09) — align gated upload descriptions (no behavior change)
 
 ### Corrected descriptions
